@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Transfer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Classic Bank</h1>
+</header>
+
+<div class="main">
+
+<div class="sidebar">
+<a href="dashboard.html">Dashboard</a>
+<a href="transfer.html">Transfer</a>
+<a href="transactions.html">Transactions</a>
+<a href="index.html">Logout</a>
+</div>
+
+<div class="content">
+
+<div class="card">
+<h2>Transfer Money</h2>
+
+<input type="text" id="name" placeholder="Recipient Name">
+<input type="number" id="amount" placeholder="Amount">
+
+<button onclick="sendMoney()">Send</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+function sendMoney() {
+
+    let name = document.getElementById("name").value;
+    let amount = parseFloat(document.getElementById("amount").value);
+
+    if (!name || !amount || amount <= 0) {
+        alert("Enter valid details");
+        return;
+    }
+
+    let balance = localStorage.getItem("balance");
+
+    if (!balance || isNaN(balance)) {
+        balance = 10500;
+    }
+
+    balance = parseFloat(balance);
+
+    if (amount > balance) {
+        alert("Insufficient Balance");
+        return;
+    }
+
+    balance -= amount;
+    localStorage.setItem("balance", balance);
+
+    alert("Transfer Successful!");
+}
+</script>
+
+</body>
+</html>
